@@ -1,0 +1,321 @@
+/* PUBLIC COMMUNITY RULES */
+
+.public-rules-page {
+    color: var(--text-color, #211c24);
+}
+
+.public-rules-hero {
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+}
+
+.public-rules-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--primary-color, #79628f);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.public-rules-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+}
+
+.public-rules-hero > p:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted-text, #716b78);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.public-rules-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: min(100% - 3rem, 900px);
+    margin: 0 auto;
+}
+
+.public-rule {
+    padding: 1.5rem 1.75rem;
+    border: 1px solid #ded2e3;
+    border-radius: 1rem;
+    background: var(--card-background, #fff);
+}
+
+.public-rule h2 {
+    margin: 0 0 0.65rem;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.public-rule p {
+    margin: 0;
+    color: var(--muted-text, #716b78);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.public-rules-cta {
+    margin-top: 4rem;
+    padding: 3.5rem 1.5rem;
+    background: rgba(121, 98, 143, 0.08);
+    text-align: center;
+}
+
+.public-rules-cta h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.public-rules-cta > p {
+    max-width: 580px;
+    margin: 0 auto;
+    color: var(--muted-text, #716b78);
+    line-height: 1.8;
+}
+
+.public-rules-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.public-rules-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.65rem;
+    text-decoration: none;
+}
+
+.public-rules-actions .button:focus-visible {
+    outline: 3px solid var(--primary-color, #79628f);
+    outline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+    .public-rules-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .public-rules-hero {
+        padding-top: 5.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .public-rules-hero {
+        padding-top: 3.5rem;
+    }
+
+    .public-rules-content {
+        width: calc(100% - 2rem);
+    }
+
+    .public-rule {
+        padding: 1.25rem;
+    }
+
+    .public-rules-actions {
+        flex-direction: column;
+    }
+
+    .public-rules-actions .button {
+        width: 100%;
+    }
+}
+
+/* PUBLIC RULES Dark Mode */
+
+body.dark-mode .public-rules-page {
+    --rules-bg: #19151d;
+    --rules-surface: #241e29;
+    --rules-surface-soft: #2b2331;
+    --rules-text: #f4eff7;
+    --rules-muted: #c1b6c9;
+    --rules-accent: #c9a9e2;
+    --rules-border: #493b51;
+
+    color: var(--rules-text);
+    background: var(--rules-bg);
+}
+
+/* Consistent page background */
+body.dark-mode .public-rules-page .public-rules-hero,
+body.dark-mode .public-rules-page .public-rules-cta {
+    background: var(--rules-bg);
+}
+
+/* Subtle lavender atmosphere, without harsh color blocks */
+body.dark-mode .public-rules-page .public-rules-hero {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(145, 105, 169, 0.14),
+            transparent 65%
+        ),
+        var(--rules-bg);
+}
+
+body.dark-mode .public-rules-page .public-rules-cta {
+    border-top: 1px solid var(--rules-border);
+    background:
+        linear-gradient(
+            180deg,
+            var(--rules-surface) 0%,
+            var(--rules-bg) 100%
+        );
+}
+
+/* Decorative details */
+body.dark-mode .public-rules-page .public-rules-hero::before,
+body.dark-mode .public-rules-page .public-rules-hero::after {
+    color: var(--rules-accent);
+    opacity: 0.2;
+}
+
+/* Main headings */
+body.dark-mode .public-rules-page h1,
+body.dark-mode .public-rules-page h2 {
+    color: var(--rules-text);
+}
+
+/* Eyebrows and accent text */
+body.dark-mode .public-rules-page .public-rules-eyebrow {
+    color: var(--rules-accent);
+}
+
+/* Supporting text */
+body.dark-mode .public-rules-page .public-rules-hero > p:last-child,
+body.dark-mode .public-rules-page .public-rule p,
+body.dark-mode .public-rules-page .public-rules-cta > p {
+    color: var(--rules-muted);
+}
+
+/* Rule cards — same surface, border and corner style */
+body.dark-mode .public-rules-page .public-rule {
+    background: var(--rules-surface);
+    border: 1px solid var(--rules-border);
+    box-shadow: none;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+body.dark-mode .public-rules-page .public-rule:hover {
+    background: var(--rules-surface-soft);
+    border-color: #776086;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Primary button — retain the site's existing button styling */
+body.dark-mode .public-rules-page .public-rules-actions .button-primary {
+    color: #fff;
+}
+
+/* Secondary button */
+body.dark-mode .public-rules-page .public-rules-actions .button-secondary {
+    color: var(--rules-text);
+    background: transparent;
+    border: 1px solid #776086;
+}
+
+body.dark-mode .public-rules-page .public-rules-actions .button-secondary:hover {
+    background: var(--rules-surface-soft);
+    border-color: var(--rules-accent);
+}
+
+/* Links and keyboard focus */
+body.dark-mode .public-rules-page a {
+    text-underline-offset: 4px;
+}
+
+body.dark-mode .public-rules-page .button:focus-visible {
+    outline: 2px solid var(--rules-accent);
+    outline-offset: 4px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    body.dark-mode .public-rules-page .public-rule {
+        transition: none;
+    }
+
+    body.dark-mode .public-rules-page .public-rule:hover {
+        transform: none;
+    }
+}
+/* ========================================
+   WITCHY RULES — TYPOGRAPHY FIX
+   ======================================== */
+
+.public-rules-page {
+    font-family: var(--font-body);
+    color: var(--text);
+}
+
+/* Main heading */
+.public-rules-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 4.4vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    color: var(--text);
+}
+
+/* Hero description */
+.public-rules-hero > p:last-child {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}
+
+/* Section headings */
+.public-rule h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+    color: var(--text);
+}
+
+/* Rule descriptions */
+.public-rule p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}
+
+/* Bottom CTA heading */
+.public-rules-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    color: var(--text);
+}
+
+/* Bottom CTA description */
+.public-rules-cta > p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}

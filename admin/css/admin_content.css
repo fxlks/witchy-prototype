@@ -1,0 +1,960 @@
+
+/* =========================================================
+   WITCHY ADMIN — CONTENT MANAGEMENT & POST REVIEW
+   ========================================================= */
+
+   .admin-content-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #382d40;
+}
+
+.admin-content-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-content-heading h2 {
+    margin: 0;
+    color: #302638;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.admin-content-heading p {
+    margin: 0;
+    color: #827689;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.admin-content-page > p > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #76558d;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.admin-content-page > p > a:hover {
+    color: #513767;
+}
+
+
+/* =========================================================
+   CONTENT TABS
+   ========================================================= */
+
+.admin-content-tabs {
+    display: flex;
+    gap: 5px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px;
+    background: #f0ebf4;
+    border: 1px solid #e9e0ef;
+    border-radius: 12px;
+}
+
+.admin-content-tabs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 19px;
+    border-radius: 8px;
+    color: #745b82;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-content-tabs a:hover {
+    background: #e7dfed;
+    color: #513767;
+}
+
+.admin-content-tabs a.active {
+    background: #ffffff;
+    color: #68447f;
+    box-shadow: 0 2px 7px rgba(48, 38, 56, 0.09);
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.admin-content-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 17px;
+    background: #ffffff;
+    border: 1px solid #e9e1ed;
+    border-radius: 13px;
+}
+
+.admin-content-search input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid #e5dce9;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #302638;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.admin-content-search input:focus {
+    outline: 3px solid rgba(134, 96, 162, 0.14);
+    border-color: #9875b0;
+}
+
+.admin-content-search button {
+    padding: 11px 19px;
+    border: 1px solid #795995;
+    border-radius: 9px;
+    background: #795995;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-content-search button:hover {
+    background: #624477;
+}
+
+.admin-content-search a {
+    padding: 9px 10px;
+    color: #76558d;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   SHARED PANELS
+   ========================================================= */
+
+.admin-content-panel {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e9e1ed;
+    border-radius: 15px;
+}
+
+.admin-content-panel-header {
+    padding: 19px 22px;
+    border-bottom: 1px solid #eee8f1;
+    background: #fcfbfd;
+}
+
+.admin-content-panel-header h3 {
+    margin: 0;
+    color: #382d40;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.admin-content-panel-header p {
+    margin: 5px 0 0;
+    color: #897d90;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CONTENT TABLES
+   ========================================================= */
+
+.admin-content-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-content-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-content-table th,
+.admin-content-table td {
+    box-sizing: border-box;
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-content-table th {
+    background: #faf8fc;
+    color: #897d90;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-content-table td {
+    border-top: 1px solid #f0ebf3;
+    color: #514657;
+    font-size: 0.88rem;
+}
+
+.admin-content-table td:first-child {
+    color: #817587;
+    font-weight: 600;
+}
+
+.admin-content-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.admin-content-table tbody tr:hover {
+    background: #fcfaff;
+}
+
+.admin-content-table td form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.admin-content-table th:last-child,
+.admin-content-table td:last-child {
+    white-space: nowrap;
+}
+
+.admin-clickable-row {
+    cursor: pointer;
+}
+
+.admin-clickable-row:hover {
+    background: #f6f1f9 !important;
+}
+
+.admin-clickable-row:focus-visible {
+    outline: 2px solid #9875b0;
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+   STATUS LABELS
+   ========================================================= */
+
+.admin-content-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #e8dfed;
+    border-radius: 20px;
+    background: #f5f0f8;
+    color: #68447f;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-content-status.hot {
+    border-color: #f2dfd2;
+    background: #fff5ef;
+    color: #a75b35;
+}
+
+.admin-content-status.pinned {
+    border-color: #e1d8f1;
+    background: #f1edfa;
+    color: #624a91;
+}
+
+
+/* =========================================================
+   EMPTY AND ERROR STATES
+   ========================================================= */
+
+.admin-content-empty {
+    padding: 36px 20px;
+    color: #897d90;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.admin-content-error {
+    padding: 14px 16px;
+    border: 1px solid #f0d6db;
+    border-radius: 10px;
+    background: #fff6f7;
+    color: #a94455;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   POST REVIEW LAYOUT
+   ========================================================= */
+
+.admin-review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 22px;
+    align-items: start;
+}
+
+.admin-review-main,
+.admin-review-sidebar {
+    min-width: 0;
+}
+
+.admin-review-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-review-sidebar {
+    position: sticky;
+    top: 24px;
+}
+
+
+/* =========================================================
+   POST REVIEW PANELS
+   ========================================================= */
+
+.admin-review-main .admin-content-panel {
+    padding: 24px;
+    border: 1px solid #e9e1ed;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(48, 38, 56, 0.035);
+}
+
+.admin-review-main .admin-content-panel-header {
+    margin: -24px -24px 21px;
+    padding: 19px 24px;
+    border-bottom: 1px solid #eee8f1;
+    background: #fcfbfd;
+}
+
+.admin-review-main .admin-content-panel-header h3 {
+    margin: 0 0 7px;
+    color: #35283d;
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+
+.admin-review-main .admin-content-panel-header p {
+    margin: 0;
+    color: #897d90;
+    font-size: 0.85rem;
+}
+
+.admin-review-main .admin-content-panel > p {
+    margin: 11px 0;
+    color: #65596a;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.admin-review-main .admin-content-panel > p strong {
+    color: #403348;
+    font-weight: 650;
+}
+
+.admin-review-main .admin-content-panel a {
+    color: #76558d;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-review-main .admin-content-panel a:hover {
+    color: #513767;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   POST DESCRIPTION
+   ========================================================= */
+
+.admin-post-description {
+    margin: 21px 0;
+    padding: 17px 19px;
+    border: 1px solid #eee6f2;
+    border-left: 3px solid #a88bc1;
+    border-radius: 0 10px 10px 0;
+    background: #faf8fc;
+    color: #514657;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   POST MEDIA
+   ========================================================= */
+
+.admin-post-media {
+    margin-top: 23px;
+    padding-top: 19px;
+    border-top: 1px solid #eee8f1;
+}
+
+.admin-post-media h4,
+.admin-review-main .admin-content-panel h4 {
+    margin: 0 0 13px;
+    color: #68447f;
+    font-size: 0.96rem;
+    font-weight: 700;
+}
+
+.admin-post-media img,
+.admin-post-media video {
+    display: block;
+    width: 100%;
+    max-height: 460px;
+    margin: 12px 0;
+    border: 1px solid #e9e1ed;
+    border-radius: 11px;
+    background: #f8f5fa;
+    object-fit: contain;
+}
+
+.admin-review-main .admin-content-panel > div > p {
+    color: #65596a;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ENGAGEMENT CARDS
+   ========================================================= */
+
+.admin-post-engagement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+    margin: 20px 0 25px;
+}
+
+.admin-post-engagement-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 16px 13px;
+    border: 1px solid #ece4f0;
+    border-radius: 12px;
+    background: #fcfafd;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-post-engagement-card:hover {
+    border-color: #d8c6e5;
+    transform: translateY(-2px);
+}
+
+.admin-post-engagement-card > span {
+    color: #9875b0;
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.admin-post-engagement-card strong {
+    color: #392b42;
+    font-size: 1.45rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.admin-post-engagement-card small {
+    color: #897d90;
+    font-size: 0.74rem;
+    line-height: 1.4;
+}
+
+.admin-post-recent-engagement {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 13px 0;
+}
+
+.admin-post-recent-engagement > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
+    border: 1px solid #e9e0ef;
+    border-radius: 11px;
+    background: #f7f3fa;
+}
+
+.admin-post-recent-engagement strong {
+    color: #624477;
+    font-size: 1.3rem;
+    font-weight: 750;
+}
+
+.admin-post-recent-engagement span {
+    color: #817587;
+    font-size: 0.8rem;
+}
+
+.admin-post-score-note {
+    margin: 14px 0 0;
+    color: #897d90;
+    font-size: 0.79rem;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   COMMENTS
+   ========================================================= */
+
+.admin-post-comment {
+    margin-top: 13px;
+    padding: 17px;
+    border: 1px solid #ece5f0;
+    border-radius: 12px;
+    background: #fcfbfd;
+}
+
+.admin-post-comment + .admin-post-comment {
+    margin-top: 11px;
+}
+
+.admin-post-comment p {
+    color: #625669;
+    font-size: 0.89rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-post-comment p:first-child {
+    margin-top: 0;
+    color: #897d90;
+    font-size: 0.8rem;
+}
+
+.admin-post-comment p:first-child strong {
+    color: #68447f;
+    font-size: 0.9rem;
+}
+
+.admin-post-comment p:last-child {
+    margin-bottom: 0;
+}
+
+.admin-post-comment strong {
+    color: #68447f;
+}
+
+.admin-comment-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eee8f1;
+}
+
+.admin-comment-actions form {
+    margin: 0;
+}
+
+.admin-review-main .admin-content-empty {
+    padding: 24px 16px;
+    border: 1px dashed #ded2e6;
+    border-radius: 10px;
+    background: #fcfbfd;
+    color: #897d90;
+    text-align: center;
+}
+
+
+/* =========================================================
+   MODERATION SIDEBAR
+   ========================================================= */
+
+.admin-moderation-panel {
+    padding: 21px;
+    border: 1px solid #e6ddea;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(48, 38, 56, 0.04);
+}
+
+.admin-moderation-panel > h3 {
+    margin: 0 0 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee8f1;
+    color: #382d40;
+    font-size: 1.08rem;
+    font-weight: 750;
+}
+
+
+/* Moderation status list */
+
+.admin-post-status-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 8px;
+}
+
+.admin-post-status-list > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee8f1;
+}
+
+.admin-post-status-list span {
+    color: #897d90;
+    font-size: 0.82rem;
+}
+
+.admin-post-status-list strong {
+    color: #624477;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+
+/* Author details */
+
+.admin-moderation-author {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid #eee6f2;
+    border-radius: 11px;
+    background: #faf8fc;
+    margin-bottom: 18px;
+}
+
+.admin-moderation-label {
+    color: #897d90;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.admin-moderation-author strong {
+    color: #403348;
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-moderation-author span:last-child {
+    color: #897d90;
+    font-size: 0.8rem;
+}
+
+.admin-moderation-author a {
+    width: fit-content;
+    margin-top: 3px;
+    color: #76558d;
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.admin-moderation-author a:hover {
+    color: #513767;
+    text-decoration: underline;
+}
+
+
+/* Pin controls */
+
+.admin-moderation-pin {
+    margin-top: 14px;
+    padding-top: 18px;
+}
+
+.admin-moderation-pin h4 {
+    margin: 0 0 8px;
+    color: #68447f;
+    font-size: 0.94rem;
+}
+
+.admin-moderation-pin p {
+    margin: 0 0 14px;
+    color: #817587;
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.admin-moderation-pin form {
+    margin: 0;
+}
+
+.admin-moderation-pin button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #795995;
+    border-radius: 9px;
+    background: #795995;
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.87rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.admin-moderation-pin button:hover {
+    background: #624477;
+    transform: translateY(-1px);
+}
+
+
+/* Danger area */
+
+.admin-moderation-danger {
+    margin-top: 20px;
+    padding-top: 19px;
+    border-top: 1px solid #eee8f1;
+}
+
+.admin-moderation-danger h4 {
+    margin: 0 0 8px;
+    color: #a34e62;
+    font-size: 0.94rem;
+}
+
+.admin-moderation-danger p {
+    margin: 0 0 15px;
+    color: #897d90;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+
+/* Delete buttons */
+
+.admin-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 7px 12px;
+    border: 1px solid #efd9de;
+    border-radius: 8px;
+    background: #fff4f5;
+    color: #a34460;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-delete-button:hover {
+    border-color: #e8bdc7;
+    background: #fce8ec;
+}
+
+.admin-delete-button:focus-visible,
+.admin-moderation-pin button:focus-visible {
+    outline: 3px solid rgba(134, 96, 162, 0.25);
+    outline-offset: 3px;
+}
+
+.admin-moderation-danger .admin-delete-button {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.87rem;
+}
+
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.admin-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-pagination-info {
+    color: #897d90;
+    font-size: 0.86rem;
+}
+
+.admin-pagination-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.admin-pagination-links a,
+.admin-pagination-links span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    padding: 8px 12px;
+    border: 1px solid #e5dce9;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.admin-pagination-links a {
+    color: #68447f;
+}
+
+.admin-pagination-links a:hover,
+.admin-pagination-links span.active {
+    border-color: #d8c6e5;
+    background: #f2edf7;
+}
+
+.admin-pagination-links span.active {
+    color: #68447f;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .admin-review-layout {
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 16px;
+    }
+
+    .admin-post-engagement-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .admin-review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-review-sidebar {
+        position: static;
+    }
+
+    .admin-moderation-panel {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-content-heading h2 {
+        font-size: 1.55rem;
+    }
+
+    .admin-content-tabs {
+        width: 100%;
+    }
+
+    .admin-content-tabs a {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 0.84rem;
+    }
+
+    .admin-content-search {
+        align-items: stretch;
+    }
+
+    .admin-content-search input {
+        min-width: 100%;
+    }
+
+    .admin-content-search button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-review-layout {
+        gap: 16px;
+    }
+
+    .admin-review-main {
+        gap: 16px;
+    }
+
+    .admin-review-main .admin-content-panel {
+        padding: 18px;
+    }
+
+    .admin-review-main .admin-content-panel-header {
+        margin: -18px -18px 18px;
+        padding: 17px 18px;
+    }
+
+    .admin-post-description {
+        padding: 14px;
+    }
+
+    .admin-post-comment {
+        padding: 14px;
+    }
+
+    .admin-post-media img,
+    .admin-post-media video {
+        max-height: 320px;
+    }
+
+    .admin-moderation-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-post-recent-engagement {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-post-engagement-card {
+        padding: 13px 11px;
+    }
+}
