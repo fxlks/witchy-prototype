@@ -248,4 +248,4 @@ $profileImageUrl = BASE_URL . ltrim($profileImage, "/");
 
         </header>
 
-        <script src="/witchy/assets/js/feed-scroll.js"></script>
+        <script src="<?= BASE_URL ?>assets/js/feed-scroll.js"></script>

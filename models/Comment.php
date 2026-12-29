@@ -26,12 +26,9 @@ class Comment
                 v.author_username AS username,
                 users.profile_image
             FROM v_latest_comments v
-            INNER JOIN comment c
-                ON c.comment_id = v.comment_id
             INNER JOIN users
                 ON users.user_id = v.user_id
             WHERE v.post_id = ?
-              AND c.parent_comment_id IS NULL
             ORDER BY v.created_at ASC, v.comment_id ASC
             LIMIT ? OFFSET ?
         ";
@@ -51,9 +48,8 @@ class Comment
     {
         $stmt = $this->db->prepare("
             SELECT COUNT(*)
-            FROM comment
+            FROM v_latest_comments
             WHERE post_id = ?
-              AND deleted_at IS NULL
         ");
 
         $stmt->execute([$postId]);
@@ -63,8 +59,7 @@ class Comment
 
     public function getCommentsForPosts(
         array $postIds,
-        int $perPost = 5,
-        int $userId = 0
+        int $perPost = 5
     ): array {
         $postIds = array_values(array_filter(
             array_map("intval", $postIds),
@@ -91,10 +86,7 @@ class Comment
                 media_type,
                 created_at,
                 username,
-                profile_image,
-                reply_count,
-                like_count,
-                user_liked
+                profile_image
             FROM (
                 SELECT
                     v.comment_id,
@@ -106,41 +98,21 @@ class Comment
                     v.created_at,
                     v.author_username AS username,
                     u.profile_image,
-                    (
-                        SELECT COUNT(*)
-                        FROM comment replies
-                        WHERE replies.parent_comment_id = v.comment_id
-                          AND replies.deleted_at IS NULL
-                    ) AS reply_count,
-                    (
-                        SELECT COUNT(*)
-                        FROM comment_like cl
-                        WHERE cl.comment_id = v.comment_id
-                    ) AS like_count,
-                    (
-                        SELECT COUNT(*)
-                        FROM comment_like cl
-                        WHERE cl.comment_id = v.comment_id
-                          AND cl.user_id = ?
-                    ) AS user_liked,
                     ROW_NUMBER() OVER (
                         PARTITION BY v.post_id
                         ORDER BY v.created_at ASC, v.comment_id ASC
                     ) AS comment_rank
                 FROM v_latest_comments v
-                INNER JOIN comment c
-                    ON c.comment_id = v.comment_id
                 INNER JOIN users u
                     ON u.user_id = v.user_id
                 WHERE v.post_id IN ($placeholders)
-                  AND c.parent_comment_id IS NULL
             ) ranked_comments
             WHERE comment_rank <= ?
             ORDER BY post_id ASC, created_at ASC, comment_id ASC
         ";
     
         $stmt = $this->db->prepare($sql);
-        $stmt->execute([$userId, ...$postIds, $perPost]);
+        $stmt->execute([...$postIds, $perPost]);
     
         $commentsByPost = [];
     
