@@ -126,8 +126,7 @@ if ($isLoggedIn) {
 
 <section
     class="post-detail-page"
-    data-user-id="<?= (int) $user_id ?>"
-    data-replies-csrf="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
+    data-user-id="<?= (int) $user_id ?>">
 
     <a
         href="<?= htmlspecialchars($backUrl, ENT_QUOTES, "UTF-8") ?>"
@@ -483,14 +482,6 @@ if ($isLoggedIn) {
 
                             <?php
                             $commentId = (int) $comment["comment_id"];
-
-                            $replyCount = $commentModel->getReplyCountByCommentId($commentId);
-
-                            $hasLiked = $isLoggedIn
-                                ? $commentModel->hasUserLikedComment($commentId, $user_id)
-                                : false;
-
-                            $likeCount = $commentModel->getCommentLikeCount($commentId);
                             ?>
 
                             <article
@@ -585,124 +576,6 @@ if ($isLoggedIn) {
                                                 loading="lazy">
 
                                         </a>
-                                    <?php endif; ?>
-
-                                    <div class="comment-actions">
-
-                                        <?php if ($isLoggedIn): ?>
-                                            <form
-                                                action="comment_like.php"
-                                                method="POST"
-                                                class="comment-like-form">
-
-                                                <input type="hidden" name="comment_id" value="<?= $commentId ?>">
-                                                <input type="hidden" name="post_id" value="<?= $post_id ?>">
-                                                <input type="hidden" name="return_to" value="post">
-                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
-
-                                                <button
-                                                    type="submit"
-                                                    class="comment-like-button <?= $hasLiked ? "active" : "" ?>"
-                                                    aria-label="<?= $hasLiked ? "Unlike comment" : "Like comment" ?>"
-                                                    aria-pressed="<?= $hasLiked ? "true" : "false" ?>">
-
-                                                    <?= $hasLiked ? "♥" : "♡" ?>
-
-                                                </button>
-
-                                                <span class="comment-like-count"><?= $likeCount ?></span>
-
-                                            </form>
-
-                                            <button
-                                                type="button"
-                                                class="reply-toggle-button"
-                                                data-comment-id="<?= $commentId ?>">
-                                                Reply
-                                            </button>
-
-                                        <?php else: ?>
-                                            <a
-                                                href="register.php"
-                                                class="comment-like-button"
-                                                aria-label="Create an account to like this comment">
-                                                ♡
-                                            </a>
-
-                                            <span class="comment-like-count"><?= $likeCount ?></span>
-                                        <?php endif; ?>
-
-                                    </div>
-
-                                    <?php if ($isLoggedIn): ?>
-                                        <form
-                                            action="comment_post.php"
-                                            method="POST"
-                                            class="comment-reply-form"
-                                            data-parent-comment-id="<?= $commentId ?>"
-                                            hidden>
-
-                                            <input type="hidden" name="post_id" value="<?= $post_id ?>">
-                                            <input type="hidden" name="parent_comment_id" value="<?= $commentId ?>">
-                                            <input type="hidden" name="return_to" value="post">
-                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
-
-                                            <textarea
-                                                name="comment"
-                                                placeholder="Write a reply..."
-                                                maxlength="1000"
-                                                required></textarea>
-
-                                            <button type="submit">
-                                                Reply
-                                            </button>
-                                        </form>
-
-                                        <?php if ($replyCount > 0): ?>
-                                            <button
-                                                type="button"
-                                                class="view-replies-button post-detail-view-replies"
-                                                data-comment-id="<?= $commentId ?>"
-                                                data-reply-count="<?= $replyCount ?>"
-                                                aria-expanded="false">
-
-                                                View <?= $replyCount ?> <?= $replyCount === 1 ? "reply" : "replies" ?>
-
-                                            </button>
-                                        <?php endif; ?>
-
-                                        <div
-                                            class="comment-replies"
-                                            data-comment-id="<?= $commentId ?>"
-                                            data-post-id="<?= $post_id ?>"
-                                            data-loaded="0"
-                                            data-offset="0"
-                                            hidden>
-                                        </div>
-
-                                    <?php elseif ($replyCount > 0): ?>
-                                        <div class="post-detail-reply-section">
-
-                                            <button
-                                                type="button"
-                                                class="view-replies-button post-detail-view-replies"
-                                                data-comment-id="<?= $commentId ?>"
-                                                data-reply-count="<?= $replyCount ?>"
-                                                aria-expanded="false">
-
-                                                View <?= $replyCount ?> <?= $replyCount === 1 ? "reply" : "replies" ?>
-
-                                            </button>
-
-                                            <div
-                                                class="post-detail-replies"
-                                                data-comment-id="<?= $commentId ?>"
-                                                data-loaded="0"
-                                                data-offset="0"
-                                                hidden>
-                                            </div>
-
-                                        </div>
                                     <?php endif; ?>
 
                                 </div>
@@ -913,10 +786,6 @@ if ($isLoggedIn) {
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/post.js"></script>
-
-<?php if (!$isLoggedIn): ?>
-    <script src="assets/js/post-replies.js" defer></script>
-<?php endif; ?>
 
 <?php
 if ($isLoggedIn) {
