@@ -65,232 +65,135 @@ $isCommunityMember = isset($_SESSION["user_id"]);
 require_once __DIR__ . "/includes/public-header.php";
 ?>
 
-<main class="community-page">
+<!-- Reconstructed low-fidelity concept for UX comparison; not a historical test artifact. -->
+<style>
+    .community-prototype .prototype-shell {
+        width: min(100% - 32px, 1020px);
+        margin: 0 auto;
+        padding: 28px 0 42px;
+    }
+    .community-prototype .prototype-status {
+        display: block;
+        margin: 0 0 20px;
+        font-size: .85rem;
+        color: var(--text-muted, inherit);
+    }
+    .community-prototype .prototype-hero {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin-bottom: 32px;
+    }
+    .community-prototype .prototype-hero h1 {
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        margin: 0 0 16px;
+        line-height: 1.2;
+    }
+    .community-prototype .prototype-shell p {
+        max-width: 70ch;
+        margin: 0 0 16px;
+        line-height: 1.6;
+    }
+    .community-prototype .prototype-image {
+        min-height: 230px;
+        border: 2px dashed var(--border, #888);
+        background: var(--surface, transparent);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+    .community-prototype .prototype-section {
+        border-top: 1px solid var(--border, #888);
+        padding: 24px 0;
+    }
+    .community-prototype .prototype-section h2 {
+        font-size: 1.35rem;
+        margin: 0 0 12px;
+    }
+    .community-prototype .prototype-list {
+        list-style: disc;
+        padding-left: 1.5rem;
+        margin: 12px 0;
+        line-height: 1.8;
+    }
+    .community-prototype .community-posts {
+        border-top: 1px solid var(--border, #888);
+        padding: 24px 0;
+    }
+    .community-prototype .community-section-heading {
+        text-align: left;
+        margin: 0 0 20px;
+        max-width: none;
+    }
+    .community-prototype .community-section-heading h2 {
+        font-size: 1.35rem;
+    }
+    .community-prototype .prototype-utility {
+        width: min(100% - 32px, 1020px);
+        margin: 0 auto;
+        padding: 24px 0 40px;
+        border-top: 1px solid var(--border, #888);
+    }
+    @media (max-width: 700px) {
+        .community-prototype .prototype-hero {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 
-    <!-- ========================================
-         1. COMMUNITY HERO
-         ======================================== -->
+<main class="community-page community-prototype">
 
-    <section class="community-hero">
+    <div class="prototype-shell">
+        <p class="prototype-status">Community · concept prototype</p>
 
-        <div class="community-hero-content">
-
-            <p class="community-eyebrow">
-                ✦ THE WITCHY COMMUNITY
-            </p>
-
-            <h1>Every path has a story.</h1>
-
-            <p class="community-hero-tagline">
-                Different paths. Shared curiosity.
-            </p>
-
-            <p class="community-hero-description">
-                Witchy is shaped by the people who share
-                their knowledge, creativity and experiences.
-
-                Discover different perspectives, find
-                inspiration and become part of a community
-                that celebrates curiosity and connection.
-            </p>
-
-            <div class="community-actions">
-
-                <a
-                    href="public-explore.php"
-                    class="button button-primary button-large"
-                >
-                    Explore the community
-                </a>
-
-                <?php if (!$isCommunityMember): ?>
-                    <a
-                        href="register.php"
-                        class="button button-secondary button-large"
-                    >
-                        Join Witchy
-                    </a>
-                <?php else: ?>
-                    <a
-                        href="feed.php"
-                        class="button button-secondary button-large"
-                    >
-                        Your feed
-                    </a>
-                <?php endif; ?>
-
-            </div>
-
-        </div>
-
-        <div class="community-hero-visual">
-            <img
-                src="images/community-visual.png"
-                alt="Four people gathered around a table, sharing tarot cards and conversation"
-                loading="eager"
-            >
-        </div>
-
-    </section>
-
-
-    <!-- ========================================
-         2. COMMUNITY INTRODUCTION
-         ======================================== -->
-
-    <section class="community-introduction">
-
-        <div class="community-container community-intro-grid">
-
+        <section class="prototype-hero">
             <div>
-                <p class="community-eyebrow">
-                    THE PEOPLE BEHIND THE MAGIC
+                <h1>Community for witchcraft practitioners</h1>
+                <p>
+                    Witchy is a network for people interested in sharing their
+                    knowledge of witchcraft. Members can publish information
+                    about their practices, participate in discussions and
+                    establish connections with other members.
                 </p>
-
-                <h2>
-                    A community shaped by its members
-                </h2>
+                <p>
+                    Create an account to contribute content and participate
+                    in community activities.
+                </p>
+                <?php if (!$isCommunityMember): ?>
+                    <a href="register.php" class="button button-primary">Register</a>
+                <?php else: ?>
+                    <a href="feed.php" class="button button-primary">Go to feed</a>
+                <?php endif; ?>
             </div>
 
-            <div class="community-intro-text">
-
-                <p>
-                    Everyone comes to Witchy with different
-                    interests, experiences and reasons
-                    for exploring.
-                </p>
-
-                <p>
-                    Some are discovering new practices,
-                    others are learning from shared knowledge,
-                    and many enjoy contributing their own
-                    ideas and creativity.
-                </p>
-
-                <p>
-                    There is no single way to belong here.
-                    Whether you're curious, experienced
-                    or somewhere in between, your
-                    perspective has a place.
-                </p>
-
+            <div class="prototype-image">
+                <span>Community image — planned</span>
             </div>
+        </section>
 
-        </div>
+        <section class="prototype-section">
+            <h2>About</h2>
+            <p>
+                The community is intended for practitioners who want to share
+                their experiences, demonstrate their knowledge and exchange
+                information about spiritual practices. Members are encouraged
+                to publish content and maintain an active presence.
+            </p>
+        </section>
 
-    </section>
-
-
-    <!-- ========================================
-         3. MEET THE COMMUNITY
-         ======================================== -->
-
-    <section class="community-members">
-
-        <div class="community-container">
-
-            <div class="community-section-heading">
-
-                <p class="community-eyebrow">
-                    MEET THE COMMUNITY
-                </p>
-
-                <h2>Different ways to belong</h2>
-
-                <p>
-                    Every member brings something different
-                    to Witchy. Here are some of the ways
-                    people explore and participate.
-                </p>
-
-            </div>
-
-
-            <div class="community-member-grid">
-
-                <!-- EXPLORER -->
-                <article class="community-member-card">
-
-                    <div class="community-member-symbol"
-                         aria-hidden="true">
-                        ✦
-                    </div>
-
-                    <h3>The Explorer</h3>
-
-                    <p>
-                        Curious about different topics,
-                        traditions and ideas. Explorers
-                        enjoy discovering what interests
-                        them at their own pace.
-                    </p>
-
-                </article>
-
-
-                <!-- LEARNER -->
-                <article class="community-member-card">
-
-                    <div class="community-member-symbol"
-                         aria-hidden="true">
-                        ☾
-                    </div>
-
-                    <h3>The Learner</h3>
-
-                    <p>
-                        Interested in developing knowledge,
-                        asking questions and learning from
-                        the experiences of others.
-                    </p>
-
-                </article>
-
-
-                <!-- CONTRIBUTOR -->
-                <article class="community-member-card">
-
-                    <div class="community-member-symbol"
-                         aria-hidden="true">
-                        ◇
-                    </div>
-
-                    <h3>The Contributor</h3>
-
-                    <p>
-                        Enjoys sharing ideas, artwork,
-                        experiences and knowledge that
-                        may inspire other members.
-                    </p>
-
-                </article>
-
-
-                <!-- PRACTITIONER -->
-                <article class="community-member-card">
-
-                    <div class="community-member-symbol"
-                         aria-hidden="true">
-                        ✧
-                    </div>
-
-                    <h3>The Practitioner</h3>
-
-                    <p>
-                        Brings personal experiences and
-                        established practices to the
-                        community while exploring
-                        different perspectives.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
+        <section class="prototype-section">
+            <h2>Community features</h2>
+            <ul class="prototype-list">
+                <li>Publish posts about your practice</li>
+                <li>Comment on other members' posts</li>
+                <li>Share your knowledge and experiences</li>
+                <li>Connect with other practitioners</li>
+            </ul>
+        </section>
+    </div>
 
     <!-- ========================================
          4. COMMUNITY POSTS
@@ -307,12 +210,10 @@ require_once __DIR__ . "/includes/public-header.php";
                     FROM THE COMMUNITY
                 </p>
 
-                <h2>What people are sharing</h2>
+                <h2>Recent member activity</h2>
 
                 <p>
-                    Discover a glimpse of the ideas,
-                    creativity and experiences shared
-                    by the Witchy community.
+                    A list of recent contributions published by registered members.
                 </p>
 
             </div>
@@ -444,7 +345,7 @@ require_once __DIR__ . "/includes/public-header.php";
                         href="public-explore.php"
                         class="button button-secondary"
                     >
-                        Explore all posts →
+                        View posts
                     </a>
 
                 </div>
@@ -471,117 +372,15 @@ require_once __DIR__ . "/includes/public-header.php";
     </section>
 
 
-    <!-- ========================================
-         5. COMMUNITY VALUES
-         ======================================== -->
-
-    <section class="community-values">
-
-        <div class="community-container community-values-grid">
-
-            <div class="community-values-visual">
-                <img
-                    src="images/community-values.png"
-                    alt="A group of friends sharing tarot cards and enjoying a conversation together"
-                    loading="lazy"
-                >
-            </div>
-
-            <div class="community-values-content">
-
-                <p class="community-eyebrow">
-                    BELONGING & RESPECT
-                </p>
-
-                <h2>
-                    Different beliefs.<br>
-                    Shared respect.
-                </h2>
-
-                <p>
-                    Witchy welcomes different backgrounds,
-                    experiences, traditions and levels
-                    of knowledge.
-                </p>
-
-                <p>
-                    We encourage thoughtful conversations,
-                    responsible sharing and respect for
-                    the perspectives of others.
-                </p>
-
-                <div class="community-value-tags">
-
-                    <span>Curiosity</span>
-                    <span>Respect</span>
-                    <span>Openness</span>
-                    <span>Creativity</span>
-
-                </div>
-
-                <a
-                    href="public-rules.php"
-                    class="button button-secondary"
-                >
-                    Read community rules →
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================================
-         6. JOIN COMMUNITY
-         ======================================== -->
-
-    <section class="community-final-cta">
-
-        <p class="community-eyebrow">
-            YOUR PLACE IN WITCHY
-        </p>
-
-        <h2>Find your people.</h2>
-
-        <p>
-            Discover new ideas, share what inspires
-            you and join conversations that matter
-            to you.
-        </p>
-
-        <div class="community-actions">
-
-            <?php if (!$isCommunityMember): ?>
-
-                <a
-                    href="register.php"
-                    class="button button-primary button-large"
-                >
-                    Join Witchy
-                </a>
-
-                <a
-                    href="public-explore.php"
-                    class="button button-secondary button-large"
-                >
-                    Explore first
-                </a>
-
-            <?php else: ?>
-
-                <a
-                    href="feed.php"
-                    class="button button-primary button-large"
-                >
-                    Go to your feed
-                </a>
-
-            <?php endif; ?>
-
-        </div>
-
+    <section class="prototype-utility">
+        <h2>Membership</h2>
+        <p>Register to start publishing content and participating in the community.</p>
+        <?php if (!$isCommunityMember): ?>
+            <a href="register.php" class="button button-primary">Register</a>
+        <?php else: ?>
+            <a href="feed.php" class="button button-primary">Go to feed</a>
+        <?php endif; ?>
+        <p><a href="public-rules.php">Community rules</a></p>
     </section>
 
 </main>
