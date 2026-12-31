@@ -54,7 +54,7 @@ $commentModel = new Comment($pdo);
 $postModel = new Post($pdo);
 
 $pageTitle = "Post | Witchy";
-$pageCss = "post.css";
+$pageCss = null; // Post-specific styles are loaded relative to this prototype below.
 
 $isLoggedIn = isset($_SESSION["user_id"]);
 
@@ -124,8 +124,11 @@ if ($isLoggedIn) {
 }
 ?>
 
+<link rel="stylesheet" href="assets/css/post.css">
+<link rel="stylesheet" href="assets/css/post-retro.css?v=1">
+
 <section
-    class="post-detail-page"
+    class="post-detail-page retro-post-view"
     data-user-id="<?= (int) $user_id ?>">
 
     <a
@@ -196,6 +199,7 @@ if ($isLoggedIn) {
 
                 </a>
 
+                <div class="retro-author-meta">
                 <a
                     href="profile.php?id=<?= (int) $post["user_id"] ?>"
                     class="post-detail-author">
@@ -203,6 +207,10 @@ if ($isLoggedIn) {
                     <?= htmlspecialchars($post["username"], ENT_QUOTES, "UTF-8") ?>
 
                 </a>
+                    <time class="post-detail-date" datetime="<?= htmlspecialchars(date("Y-m-d", strtotime($post["created_at"])), ENT_QUOTES, "UTF-8") ?>">
+                        <?= htmlspecialchars(date("j M Y", strtotime($post["created_at"])), ENT_QUOTES, "UTF-8") ?>
+                    </time>
+                </div>
 
                 <?php if (
                     $isLoggedIn &&
@@ -231,17 +239,7 @@ if ($isLoggedIn) {
                             aria-label="<?= $post["user_follows"] ? "Unfollow user" : "Follow user" ?>"
                             title="<?= $post["user_follows"] ? "Following" : "Follow" ?>">
 
-                            <?php if ($post["user_follows"]): ?>
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="m5 12 4 4L19 6" />
-                                </svg>
-                            <?php else: ?>
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M15 19a6 6 0 0 0-12 0" />
-                                    <circle cx="9" cy="7" r="4" />
-                                    <path d="M19 8v6M16 11h6" />
-                                </svg>
-                            <?php endif; ?>
+                            <?= $post["user_follows"] ? "Following" : "Follow" ?>
 
                         </button>
                     </form>
@@ -262,55 +260,7 @@ if ($isLoggedIn) {
                         <?= htmlspecialchars($post["title"], ENT_QUOTES, "UTF-8") ?>
                     </h1>
 
-                    <?php if (
-                        $isLoggedIn &&
-                        (int) $post["user_id"] === $user_id
-                    ): ?>
-                        <details class="post-owner-menu">
-                            <summary aria-label="Post options" title="Post options">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="5" cy="12" r="1.5" />
-                                    <circle cx="12" cy="12" r="1.5" />
-                                    <circle cx="19" cy="12" r="1.5" />
-                                </svg>
-                            </summary>
 
-                            <div class="post-owner-menu-dropdown">
-                                <a
-                                    href="edit_post.php?id=<?= $post_id ?>&return=<?= rawurlencode($backUrl) ?>"
-                                    class="post-owner-menu-item">
-
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="m16 4 4 4L9 19H5v-4L16 4Z M14 6l4 4" />
-                                    </svg>
-                                    <span>Edit post</span>
-                                </a>
-
-                                <form
-                                    action="delete_post.php"
-                                    method="POST"
-                                    class="delete-post-form">
-
-                                    <input
-                                        type="hidden"
-                                        name="csrf_token"
-                                        value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
-
-                                    <input
-                                        type="hidden"
-                                        name="post_id"
-                                        value="<?= $post_id ?>">
-
-                                    <button type="submit" class="post-owner-menu-item delete-post-button">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-1 6h2v8H8v-8Zm6 0h2v8h-2v-8ZM6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8Z" />
-                                        </svg>
-                                        <span>Delete post</span>
-                                    </button>
-                                </form>
-                            </div>
-                        </details>
-                    <?php endif; ?>
                 </div>
 
                 <?php if (!empty($post["description"])): ?>
@@ -384,7 +334,7 @@ if ($isLoggedIn) {
                             height="20"
                             aria-hidden="true">
 
-                            <path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.99L3 20l.99-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 1 1 20 11.5Z" />
+                            <circle cx="12" cy="12" r="9" />
 
                         </svg>
 
@@ -403,7 +353,7 @@ if ($isLoggedIn) {
                             height="20"
                             aria-hidden="true">
 
-                            <path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-.99L3 20l.99-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 1 1 20 11.5Z" />
+                            <circle cx="12" cy="12" r="9" />
 
                         </svg>
 
@@ -466,6 +416,31 @@ if ($isLoggedIn) {
 
                         </svg>
                     </a>
+                <?php endif; ?>
+
+                <?php if ($isLoggedIn && (int) $post["user_id"] === $user_id): ?>
+                    <form
+                                    action="delete_post.php"
+                                    method="POST"
+                                    class="delete-post-form">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, "UTF-8") ?>">
+
+                                    <input
+                                        type="hidden"
+                                        name="post_id"
+                                        value="<?= $post_id ?>">
+
+                                    <button type="submit" class="post-detail-action delete-post-button retro-delete-button">
+                                        <svg class="delete-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-1 6h2v8H8v-8Zm6 0h2v8h-2v-8ZM6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8Z" />
+                                        </svg>
+                                        <span>Delete</span>
+                                    </button>
+                                </form>
                 <?php endif; ?>
 
             </div>

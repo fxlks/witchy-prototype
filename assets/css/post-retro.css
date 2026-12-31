@@ -1,0 +1,117 @@
+/* Witchy UX prototype — October 7 post-detail presentation.
+   Loaded after the current post.css; changes are scoped to this page. */
+.post-detail-page.retro-post-view {
+    padding-bottom: 60px;
+}
+.retro-post-view > a.post-detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.retro-post-view > a.post-detail-back:hover { color: var(--primary); background: transparent; }
+.retro-post-view .post-detail-author-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 26px;
+    padding: 0;
+    border: 0;
+}
+.retro-post-view .post-detail-avatar-link {
+    display: block;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+}
+.retro-post-view .post-detail-avatar { width: 46px; height: 46px; }
+.retro-post-view .retro-author-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+.retro-post-view .retro-author-meta .post-detail-author {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.retro-post-view .retro-author-meta .post-detail-date {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+.retro-post-view .post-detail-follow {
+    width: auto;
+    min-width: 88px;
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--brand-plum);
+    color: var(--brand-white);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+.retro-post-view .post-detail-follow.active { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.retro-post-view .post-detail-info { padding: 0 0 25px; }
+.retro-post-view .post-detail-heading { display: block; }
+.retro-post-view .post-detail-info h1 {
+    margin: 0 0 15px;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+.retro-post-view .post-detail-description { font-size: 15px; line-height: 1.7; }
+.retro-post-view .post-detail-actions { gap: 22px; padding: 17px 0; }
+.retro-post-view .post-detail-action.retro-delete-button { color: var(--text-secondary); background: transparent; border: 0; padding: 0; }
+.retro-post-view .post-detail-action.retro-delete-button:hover { color: #d65b5b; }
+.retro-post-view .comment-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.retro-post-view .post-detail-comments { padding-top: 23px; }
+/* Early prototype did not expose image attachments or comment reporting. */
+.retro-post-view .comment-upload-button, .retro-post-view .post-detail-comment-list .report-button { display: none; }
+.retro-post-view .post-detail-comment-form { display: flex; flex-wrap: nowrap; gap: 10px; align-items: center; margin-top: 20px; }
+.retro-post-view .post-detail-comment-form input[name="comment"] { flex: 1 1 0; min-height: 44px; border-radius: 999px; }
+.retro-post-view .post-detail-comment-form button[type="submit"] { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; }
+html.dark-mode .retro-post-view > a.post-detail-back { color: #aaa2aa; background: transparent; }
+html.dark-mode .retro-post-view > a.post-detail-back:hover { color: #d9b7df; }
+html.dark-mode .retro-post-view .retro-author-meta .post-detail-author { color: #f1e8dc; }
+html.dark-mode .retro-post-view .retro-author-meta .post-detail-date { color: #aaa2aa; }
+html.dark-mode .retro-post-view .post-detail-follow { background: #c084cc; color: #fff; }
+html.dark-mode .retro-post-view .post-detail-follow.active { border-color: #403b45; background: #292630; color: #f1e8dc; }
+html.dark-mode .retro-post-view .post-detail-action.retro-delete-button { color: #c4bdc5; }
+html.dark-mode .retro-post-view .post-detail-action.retro-delete-button:hover { color: #d9b7df; }
+html.dark-mode .retro-post-view .post-detail-comment-form button[type="submit"] { background: #c084cc; color: #fff; }
+@media (max-width: 760px) {
+    .retro-post-view .post-detail-info h1 { font-size: 28px; }
+}
+@media (max-width: 500px) {
+    .retro-post-view > a.post-detail-back { margin-bottom: 16px; }
+    .retro-post-view .post-detail-author-row { margin-bottom: 20px; }
+    .retro-post-view .post-detail-avatar-link { flex-basis: 38px; width: 38px; height: 38px; }
+    .retro-post-view .post-detail-avatar { width: 38px; height: 38px; }
+    .retro-post-view .post-detail-info h1 { font-size: 26px; }
+    .retro-post-view .post-detail-actions { gap: 18px; flex-wrap: wrap; }
+}
